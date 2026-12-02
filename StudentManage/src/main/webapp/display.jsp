@@ -24,7 +24,7 @@
 <tr>
 	<td><%=s.getId()%></td>
 	<td><%=s.getName()%></td>
-	<td><a href="Update?id=<%=s.getId()%>">Edit</a></td>
+	<td><a href="Edit?id=<%=s.getId()%>">Edit</a></td>
 	<td><a href="Delete?id=<%=s.getId()%>">delete</a></td>
 </tr>
 <%} %>

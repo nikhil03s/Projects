@@ -7,20 +7,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-import com.dao.UpdateStudent;
+import com.dao.UpdateDao;
 import com.model.Student;
 
 /**
- * Servlet implementation class Update
+ * Servlet implementation class UpdateServlet
  */
-@WebServlet("/Update")
-public class Update extends HttpServlet {
+@WebServlet("/UpdateServlet")
+public class UpdateServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     /**
      * @see HttpServlet#HttpServlet()
      */
-    public Update() {
+    public UpdateServlet() {
         super();
         // TODO Auto-generated constructor stub
     }
@@ -31,19 +31,19 @@ public class Update extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		response.getWriter().append("Served at: ").append(request.getContextPath());
-		int id=Integer.parseInt(request.getParameter("id"));
-		UpdateStudent up= new UpdateStudent();
-		request.setAttribute("data", up.updatestud(id));
-		
-		
 	}
 
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
+		// TODO Auto-generated method stu
+		Student student= new Student();
+		student.setId(Integer.parseInt(request.getParameter("id")));
+		student.setName(request.getParameter("name"));
+		UpdateDao.updateStud(student);
+		response.sendRedirect("RegisterServlate");
+		
 	}
 
 }
